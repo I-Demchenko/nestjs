@@ -2,6 +2,7 @@ import { Injectable, Optional } from '../decorators/core';
 import { clc, yellow } from '../utils/cli-colors.util';
 import { isPlainObject, isString } from '../utils/shared.utils';
 import { LoggerService, LogLevel } from './logger.service';
+import { RequestContextStorage } from './request-context-storage';
 import { isLogLevelEnabled } from './utils';
 
 export interface ConsoleLoggerOptions {
@@ -217,7 +218,11 @@ export class ConsoleLogger implements LoggerService {
     const output = this.stringifyMessage(message, logLevel);
     pidMessage = this.colorize(pidMessage, logLevel);
     formattedLogLevel = this.colorize(formattedLogLevel, logLevel);
-    return `${pidMessage}${this.getTimestamp()} ${formattedLogLevel} ${contextMessage}${output}${timestampDiff}\n`;
+
+    const correlationId = RequestContextStorage.get('correlationId');
+    const correlationIdMessage = correlationId ? `[cid=${correlationId}] ` : '';
+
+    return `${pidMessage}${this.getTimestamp()} ${formattedLogLevel} ${correlationIdMessage}${contextMessage}${output}${timestampDiff}\n`;
   }
 
   protected stringifyMessage(message: unknown, logLevel: LogLevel) {

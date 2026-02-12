@@ -7,6 +7,7 @@
 import 'reflect-metadata';
 
 export * from './cache';
+export * from './constants';
 export * from './decorators';
 export * from './enums';
 export * from './exceptions';
@@ -61,6 +62,7 @@ export {
   WsExceptionFilter,
   WsMessageHandler,
 } from './interfaces';
+export * from './middleware';
 export * from './module-utils';
 export * from './pipes';
 export * from './serializer';
